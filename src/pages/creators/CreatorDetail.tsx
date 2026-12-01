@@ -19,10 +19,11 @@ import { Andon, EnsoSpinner, Hanko } from '../../components/art/Ink'
 import { Sparkline, Stars, TierPill } from '../../components/creators/CreatorBits'
 import { AddToShortlist } from '../../components/creators/AddToShortlist'
 import { FormError, FormNote } from '../auth/AuthLayout'
+import { DealsTab } from './CreatorDeals'
 
 const TABS = [
   { key: 'profile', label: 'Profile' }, { key: 'platforms', label: 'Platforms & stats' }, { key: 'rates', label: 'Rate card' },
-  { key: 'history', label: 'Campaign history' }, { key: 'payments', label: 'Payments', staffOnly: true }, { key: 'activity', label: 'Activity' },
+  { key: 'history', label: 'Campaign history' }, { key: 'deals', label: 'Deals & statements', staffOnly: true }, { key: 'payments', label: 'Payments', staffOnly: true }, { key: 'activity', label: 'Activity' },
 ] as const
 type TabKey = (typeof TABS)[number]['key']
 const waLink = (n: string) => `https://wa.me/${n.replace(/\D/g, '').replace(/^0+/, '').replace(/^(?!91)(\d{10})$/, '91$1')}`
@@ -102,6 +103,7 @@ export function CreatorDetail() {
         {tab === 'platforms' && <Platforms c={c} onChange={creator.reload} />}
         {tab === 'rates' && <Rates c={c} onChange={creator.reload} />}
         {tab === 'history' && <History creatorId={c.id} staff={staff} />}
+        {tab === 'deals' && staff && <DealsTab c={c} />}
         {tab === 'payments' && staff && <Payments creatorId={c.id} />}
         {tab === 'activity' && <Activity c={c} />}
       </div>
