@@ -18,6 +18,7 @@ import { BrandDetail } from './pages/brands/BrandDetail'
 import { BrandForm } from './pages/brands/BrandForm'
 import { CreatorsPage } from './pages/creators/CreatorsPage'
 import { CreatorDetail } from './pages/creators/CreatorDetail'
+import { CreatorStatement } from './pages/creators/CreatorDeals'
 import { CreatorForm } from './pages/creators/CreatorForm'
 import { CreatorImport } from './pages/creators/CreatorImport'
 import { ShortlistDetail, ShortlistsPage } from './pages/creators/Shortlists'
@@ -93,6 +94,7 @@ function Protected() {
           <Route path="/creators/import" element={<CreatorImport />} />
           <Route path="/creators/shortlists" element={<ShortlistsPage />} />
           <Route path="/creators/shortlists/:id" element={<ShortlistDetail />} />
+          <Route path="/creators/:id/statement" element={<CreatorStatement />} />
           <Route path="/creators/:id" element={<CreatorDetail />} />
           <Route path="/creators/:id/edit" element={<CreatorForm />} />
           <Route path="/campaigns" element={<CampaignsPage />} />

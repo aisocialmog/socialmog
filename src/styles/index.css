@@ -118,6 +118,10 @@ h1, h2, h3, .font-mincho { font-family: 'Shippori Mincho', serif; letter-spacing
   .no-print { display: none !important; }
   .report-paper, .print-color { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .break-inside-avoid { break-inside: avoid; }
+  /* several papers on one page (creator statement + its invoices) */
+  .report-stack { position: absolute; left: 0; top: 0; width: 100%; }
+  .report-stack .report-paper { position: static; }
+  .print-break-before { break-before: page; }
   a { text-decoration: none; }
 }
 
